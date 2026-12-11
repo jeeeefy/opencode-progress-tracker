@@ -1,0 +1,200 @@
+.ptk-track {
+  position: relative;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--v2-background-bg-layer-03);
+}
+
+.ptk-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--v2-icon-icon-accent);
+  transition: width 400ms ease-out;
+}
+
+.ptk-track[data-tone="done"] .ptk-fill {
+  background: var(--v2-state-fg-success);
+}
+
+.ptk-track[data-tone="paused"] .ptk-fill {
+  background: var(--v2-icon-icon-muted);
+}
+
+.ptk-track[data-tone="warning"] .ptk-fill {
+  background: var(--v2-state-fg-warning);
+}
+
+/* The part of a limit this workflow is still expected to use. */
+.ptk-extra {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  opacity: 0.4;
+  background: var(--v2-icon-icon-accent);
+}
+
+.ptk-track[data-tone="warning"] .ptk-extra {
+  background: var(--v2-state-fg-warning);
+}
+
+.ptk-track[data-unknown] .ptk-fill {
+  width: 30%;
+  animation: ptk-slide 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes ptk-slide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(233%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ptk-fill {
+    transition: none;
+  }
+  .ptk-track[data-unknown] .ptk-fill {
+    animation: none;
+  }
+}
+
+.ptk-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 24px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--v2-text-text-muted);
+  font: 440 13px/16px var(--font-family-sans);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ptk-chip:hover {
+  background: var(--v2-background-bg-layer-02);
+  color: var(--v2-text-text-base);
+}
+
+.ptk-chip:focus-visible {
+  outline: 2px solid var(--v2-border-border-focus);
+  outline-offset: 1px;
+}
+
+.ptk-chip .ptk-track {
+  width: 80px;
+}
+
+.ptk-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  height: 100%;
+  padding: 16px;
+  overflow-y: auto;
+  box-sizing: border-box;
+  color: var(--v2-text-text-base);
+  font: 440 13px/20px var(--font-family-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.ptk-panel section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ptk-panel h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 530;
+  line-height: 20px;
+}
+
+.ptk-panel p {
+  margin: 0;
+}
+
+.ptk-muted {
+  color: var(--v2-text-text-muted);
+}
+
+.ptk-warning {
+  color: var(--v2-state-fg-warning);
+}
+
+.ptk-danger {
+  color: var(--v2-state-fg-danger);
+}
+
+.ptk-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ptk-percent {
+  font-size: 24px;
+  font-weight: 530;
+  line-height: 32px;
+}
+
+.ptk-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ptk-table th,
+.ptk-table td {
+  padding: 4px 0 4px 12px;
+  font-weight: 440;
+  text-align: right;
+  vertical-align: top;
+}
+
+.ptk-table th:first-child,
+.ptk-table td:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+
+.ptk-table thead th {
+  color: var(--v2-text-text-muted);
+}
+
+.ptk-agents {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ptk-agents li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ptk-agent-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ptk-agent-icon {
+  display: inline-flex;
+  flex: none;
+  width: 16px;
+  justify-content: center;
+}

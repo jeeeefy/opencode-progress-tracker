@@ -1,0 +1,39 @@
+{
+  "name": "opencode-progress-tracker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "OpenCode V2 plugin: estimated progress, remaining tokens, cost and quota for multi-agent workflows",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jeeeefy/opencode-progress-tracker.git"
+  },
+  "exports": {
+    ".": {
+      "import": "./src/server.ts"
+    },
+    "./gui-experimental": "./dist/gui-experimental.cjs",
+    "./rpc": {
+      "import": "./src/rpc.ts"
+    }
+  },
+  "scripts": {
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@opencode/plugin": "2.5.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "solid-js": "^1.9.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.0.0",
+    "vite-plugin-solid": "^2.11.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
